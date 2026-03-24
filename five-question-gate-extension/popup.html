@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Five Question Gate</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="app">
+
+    <header>
+      <div class="header-left">
+        <div class="logo">5Q</div>
+        <div>
+          <div class="title">Five Question Gate</div>
+          <div class="subtitle">AI-for-climate assessment</div>
+        </div>
+      </div>
+      <button class="icon-btn" id="settingsBtn" title="Settings">&#9881;</button>
+    </header>
+
+    <div id="noKeyBanner" class="banner hidden">
+      <span>No Anthropic API key set.</span>
+      <button id="goToSettings">Add key &#8594;</button>
+    </div>
+
+    <div id="pageInfo" class="page-info hidden">
+      <div class="page-title" id="pageTitle"></div>
+      <div class="page-meta">
+        <span id="pageUrl" class="page-url"></span>
+        <span id="sourceTag" class="source-tag"></span>
+      </div>
+    </div>
+
+    <div class="actions" id="actions">
+      <button class="btn btn-primary" id="analyzeBtn" disabled>Analyse page</button>
+      <button class="btn btn-outline hidden" id="analyzeSelBtn">Analyse selection</button>
+    </div>
+
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <span class="loading-text">Running Five Question Gate&hellip;</span>
+    </div>
+
+    <div id="errorBox" class="error-box hidden">
+      <span class="error-icon">&#9888;</span>
+      <span id="errorMsg"></span>
+    </div>
+
+    <div id="results" class="results hidden">
+      <div id="resultsInner" class="md"></div>
+    </div>
+
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

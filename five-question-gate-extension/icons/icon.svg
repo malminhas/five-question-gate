@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="22" fill="#14532d"/>
+  <text
+    x="64"
+    y="90"
+    font-family="-apple-system, BlinkMacSystemFont, Arial, sans-serif"
+    font-size="60"
+    font-weight="800"
+    fill="#22c55e"
+    text-anchor="middle"
+    letter-spacing="-2">5Q</text>
+</svg>

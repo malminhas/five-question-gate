@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Five Question Gate</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <div id="app">
+
+    <header>
+      <div class="header-left">
+        <div class="logo">5Q</div>
+        <div>
+          <div class="title">Five Question Gate</div>
+          <div class="subtitle">AI-for-climate assessment</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <span id="keyBadge" class="key-badge hidden" title="API key saved in local storage">&#128273; Saved</span>
+        <button class="icon-btn" id="settingsBtn" title="Settings">&#9881;</button>
+      </div>
+    </header>
+
+    <div id="noKeyBanner" class="banner hidden">
+      <span>No Anthropic API key set.</span>
+      <button id="goToSettings">Add key &#8594;</button>
+    </div>
+
+    <!-- Inline settings (shown when ⚙ is clicked, hides everything else) -->
+    <div id="settingsPanel" class="settings-panel hidden">
+      <div class="settings-group">
+        <label class="settings-label" for="apiKeyInput">Anthropic API key</label>
+        <p class="settings-hint">Stored locally in Chrome. Only ever sent to <code>api.anthropic.com</code>.</p>
+        <div class="settings-input-row">
+          <input
+            type="password"
+            id="apiKeyInput"
+            class="settings-input"
+            placeholder="sk-ant-..."
+            autocomplete="off"
+            spellcheck="false"
+          >
+          <button class="toggle-vis-btn" id="toggleKeyVis" title="Show / hide key">&#128065;</button>
+        </div>
+      </div>
+      <div class="settings-group">
+        <label class="settings-label" for="modelSelect">Model</label>
+        <select id="modelSelect" class="settings-input">
+          <option value="claude-sonnet-4-6">claude-sonnet-4-6 &mdash; Balanced (recommended)</option>
+          <option value="claude-opus-4-6">claude-opus-4-6 &mdash; Most capable</option>
+          <option value="claude-haiku-4-5-20251001">claude-haiku-4-5-20251001 &mdash; Fast &amp; economical</option>
+        </select>
+      </div>
+      <div class="settings-actions">
+        <button class="btn btn-primary" id="saveSettingsBtn">Save</button>
+        <span id="savedConfirm" class="saved-confirm hidden">&#10003; Saved</span>
+      </div>
+    </div>
+
+    <!-- Tab bar -->
+    <div class="tab-bar" id="tabBar">
+      <button class="tab active" id="tabPage">Page</button>
+      <button class="tab" id="tabPaste">Paste</button>
+      <button class="tab" id="tabHistory">History</button>
+    </div>
+
+    <!-- Page tab -->
+    <div id="pagepanel" class="tab-panel">
+      <div id="pageInfo" class="page-info hidden">
+        <div class="page-title" id="pageTitle"></div>
+        <div class="page-meta">
+          <span id="pageUrl" class="page-url"></span>
+          <span id="sourceTag" class="source-tag"></span>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" id="analyzeBtn" disabled>Analyse page</button>
+        <button class="btn btn-outline" id="analyzeSelBtn" disabled>Analyse selection</button>
+      </div>
+    </div>
+
+    <!-- Paste tab -->
+    <div id="pastepanel" class="tab-panel hidden">
+      <div class="paste-wrap">
+        <textarea
+          id="pasteArea"
+          placeholder="Paste a climate claim, article excerpt, or proposal here&#8230;"
+          rows="7"
+          spellcheck="false"
+        ></textarea>
+        <div class="paste-meta">
+          <span id="pasteCount" class="char-count">0 chars</span>
+          <button class="btn-clear" id="clearBtn">Clear</button>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" id="assessPasteBtn" disabled>Assess claim</button>
+      </div>
+    </div>
+
+    <!-- History tab -->
+    <div id="historypanel" class="tab-panel hidden">
+      <div class="history-toolbar">
+        <button class="tool-btn" id="backupBtn">&#8595; Export</button>
+        <label class="tool-btn" for="restoreInput">&#8593; Import</label>
+        <input type="file" id="restoreInput" accept=".json" style="display:none">
+        <span id="historyCount" class="history-count"></span>
+      </div>
+      <div id="restoreConfirm" class="restore-confirm hidden">
+        <span id="restoreMsg"></span>
+        <div class="restore-btns">
+          <button class="btn btn-primary btn-sm" id="confirmRestoreBtn">Restore</button>
+          <button class="btn btn-outline btn-sm" id="cancelRestoreBtn">Cancel</button>
+        </div>
+      </div>
+      <div id="historyList" class="history-list"></div>
+      <p id="historyEmpty" class="history-empty hidden">
+        No analyses yet &mdash; run an assessment on any tab to build history.
+      </p>
+    </div>
+
+    <!-- Shared: loading, error, results -->
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <span class="loading-text">Running Five Question Gate&hellip;</span>
+    </div>
+
+    <div id="errorBox" class="error-box hidden">
+      <span class="error-icon">&#9888;</span>
+      <span id="errorMsg"></span>
+    </div>
+
+    <div id="results" class="results hidden">
+      <div id="resultsLabel" class="results-label hidden"></div>
+      <div id="resultsInner" class="md"></div>
+    </div>
+
+  </div>
+  <script src="panel.js"></script>
+</body>
+</html>

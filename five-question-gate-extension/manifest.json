@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Five Question Gate",
+  "version": "1.1.0",
+  "description": "Assess climate claims on any webpage through the Five Question Gate — emissions, power, transparency, failure, governance.",
+  "permissions": ["activeTab", "storage", "scripting", "sidePanel"],
+  "host_permissions": ["https://api.anthropic.com/*", "<all_urls>"],
+  "action": {
+    "default_title": "Five Question Gate"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "options_page": "options.html",
+  "background": {
+    "service_worker": "background.js"
+  }
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Five Question Gate — Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="page">
+
+    <header>
+      <div class="logo">5Q</div>
+      <div>
+        <h1>Five Question Gate</h1>
+        <p class="subtitle">Settings</p>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <label class="label" for="apiKey">Anthropic API key</label>
+        <p class="hint">
+          Your key is stored locally in Chrome and never sent anywhere except directly to
+          <code>api.anthropic.com</code>.
+        </p>
+        <div class="input-row">
+          <input
+            type="password"
+            id="apiKey"
+            class="input"
+            placeholder="sk-ant-..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button class="toggle-btn" id="toggleKey" title="Show / hide key">&#128065;</button>
+        </div>
+      </section>
+
+      <section>
+        <label class="label" for="model">Claude model</label>
+        <p class="hint">Sonnet is the recommended default — capable and fast.</p>
+        <select id="model" class="input select">
+          <option value="claude-sonnet-4-6">claude-sonnet-4-6 &mdash; Balanced (recommended)</option>
+          <option value="claude-opus-4-6">claude-opus-4-6 &mdash; Most capable</option>
+          <option value="claude-haiku-4-5-20251001">claude-haiku-4-5-20251001 &mdash; Fast &amp; economical</option>
+        </select>
+      </section>
+
+      <div class="actions">
+        <button class="btn-primary" id="saveBtn">Save settings</button>
+        <span id="savedMsg" class="saved-msg hidden">&#10003; Saved</span>
+      </div>
+    </main>
+
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>
