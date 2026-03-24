@@ -2,6 +2,8 @@
 
 A Chrome side-panel extension (MV3, v1.1.0) that assesses climate claims and AI-for-climate proposals found on any webpage — or pasted in manually — using the Five Question Gate framework, powered by the Claude API.
 
+![Five Question Gate extension assessing a climate claim on the Bezos Earth Fund website](screenshot.png)
+
 ---
 
 ## The Five Question Gate
